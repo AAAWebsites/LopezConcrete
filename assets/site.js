@@ -17,7 +17,7 @@
       var drag = Math.sin(p * 40) * 0.006 * Math.sin(Math.PI * p); /* slight catch, like scraping */
       var w = hero.clientWidth;
       var x = REST + (ease + drag) * (w + TRAIL - REST);
-      wet.style.clipPath = 'inset(0 0 0 ' + Math.min(x, w) + 'px)';
+      wet.style.transform = 'translateX(' + x + 'px)';
       tool.style.transform = 'translate(' + x + 'px,' + Math.sin(p * 55) * 2 * Math.sin(Math.PI * p) + 'px)';
       ridge.style.setProperty('--y', x * 0.7 + 'px');
       if (p < 1) requestAnimationFrame(frame);
