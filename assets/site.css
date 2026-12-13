@@ -35,7 +35,7 @@ section{padding-block:clamp(48px,8vw,96px)}
 .top{background:var(--white);border-bottom:3px solid var(--oxblood)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding-block:10px}
-.brand img{width:74px;height:auto}
+.brand img{width:86px;height:auto}
 .brand b{display:block;font:800 italic 1.65rem/.95 var(--display);color:var(--oxblood);text-transform:uppercase}
 .brand span{display:block;font:700 italic 1rem/1 var(--display);color:var(--rust)}
 nav{display:flex;gap:4px}
