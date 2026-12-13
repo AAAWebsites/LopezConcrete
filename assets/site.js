@@ -22,6 +22,14 @@
       ];
       var timing = { duration: MS, delay: 450, easing: 'cubic-bezier(.37,0,.63,1)', fill: 'forwards' };
       wet.animate(keys, timing);
+      /* wet concrete flows down the blade while it swipes; two layers at different speeds */
+      var fall = (hero.clientWidth + TRAIL - REST) * 0.7;
+      $$('.ridge i', hero).forEach(function (el, n) {
+        var tile = n ? 91 : 134;
+        var d = Math.ceil(fall * (n ? 1.3 : 1) / tile) * tile; /* whole tiles, so nothing jumps at the start */
+        el.style.top = -d + 'px';
+        el.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,' + d + 'px,0)' }], timing);
+      });
       tool.animate(keys, timing).onfinish = clear;
     };
     if (photo.complete) go();
