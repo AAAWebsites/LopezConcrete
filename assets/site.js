@@ -4,68 +4,36 @@
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var clamp = function (n) { return Math.max(0, Math.min(1, n)); };
 
-  /* Home hero: strike off the wet concrete once the photo is ready */
+  /* Home hero: a scraper pushes the wet concrete off the photo */
   var hero = $('.hero');
   if (hero && !reduce) {
-    var photo = $('img', hero);
-    var go = function () { hero.classList.add('go'); };
-    if (photo.complete) setTimeout(go, 250);
+    var photo = $('img', hero), wet = $('.wet', hero), tool = $('.tool', hero), ridge = $('.ridge', hero);
+    var REST = 34, TRAIL = 340, MS = 3400;
+    var t0 = null, ready = false;
+    var frame = function (t) {
+      if (t0 === null) t0 = t;
+      var p = clamp((t - t0) / MS);
+      var ease = (1 - Math.cos(Math.PI * p)) / 2;
+      var drag = Math.sin(p * 40) * 0.006 * Math.sin(Math.PI * p); /* slight catch, like scraping */
+      var w = hero.clientWidth;
+      var x = REST + (ease + drag) * (w + TRAIL - REST);
+      wet.style.clipPath = 'inset(0 0 0 ' + Math.min(x, w) + 'px)';
+      tool.style.transform = 'translate(' + x + 'px,' + Math.sin(p * 55) * 2 * Math.sin(Math.PI * p) + 'px)';
+      ridge.style.setProperty('--y', x * 0.7 + 'px');
+      if (p < 1) requestAnimationFrame(frame);
+      else { wet.remove(); tool.remove(); }
+    };
+    var go = function () {
+      if (ready) return;
+      ready = true;
+      wet.style.animation = tool.style.animation = 'none';
+      setTimeout(function () { requestAnimationFrame(frame); }, 450);
+    };
+    if (photo.complete) go();
     else {
       photo.addEventListener('load', go, { once: true });
       setTimeout(go, 1800);
     }
-  }
-
-  /* Float pass over photos */
-  var floats = $$('[data-float]');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.25 });
-    floats.forEach(function (el) { io.observe(el); });
-  } else {
-    floats.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  /* Scroll-driven pieces: the truck and the process chute */
-  var road = $('.road');
-  var timeline = $('.timeline');
-  function onScroll() {
-    var vh = window.innerHeight;
-    if (road && !reduce) {
-      var r = road.getBoundingClientRect();
-      var p = clamp(((vh - r.top) / (vh + r.height) - 0.08) / 0.7);
-      var truck = $('.truck', road);
-      var tw = truck.getBoundingClientRect().width;
-      var from = -tw * 0.55;
-      var to = road.clientWidth - tw - 10;
-      var x = from + p * (to - from);
-      truck.style.transform = 'translateX(' + x + 'px)';
-      $('.strip', road).style.width = Math.max(0, x + 26) + 'px';
-      road.style.setProperty('--turn', (p * 1080) + 'deg');
-      road.style.setProperty('--shift', (p * 260) % 26);
-    }
-    if (timeline) {
-      var t = timeline.getBoundingClientRect();
-      var filled = reduce ? t.height : clamp((vh * 0.65 - t.top) / t.height) * t.height;
-      $('.fill', timeline).style.height = Math.max(0, filled - 12) + 'px';
-      $$(':scope > li', timeline).forEach(function (li) {
-        li.classList.toggle('wetted', li.offsetTop <= filled);
-      });
-    }
-  }
-  if (road || timeline) {
-    var ticking = false;
-    var queue = function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () { ticking = false; onScroll(); });
-    };
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    onScroll();
   }
 
   /* Driveway cross-section */
@@ -124,7 +92,7 @@
         var big = $('img', box);
         big.src = img.src;
         big.alt = img.alt;
-        $('p', box).textContent = img.alt + ' (AI-generated sample image)';
+        $('p', box).textContent = img.alt;
         box.showModal();
       });
     });
