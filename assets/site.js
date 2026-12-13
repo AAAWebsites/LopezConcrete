@@ -7,27 +7,22 @@
   /* Home hero: a scraper pushes the wet concrete off the photo */
   var hero = $('.hero');
   if (hero && !reduce) {
-    var photo = $('img', hero), wet = $('.wet', hero), tool = $('.tool', hero), ridge = $('.ridge', hero);
-    var REST = 34, TRAIL = 340, MS = 3400;
-    var t0 = null, ready = false;
-    var frame = function (t) {
-      if (t0 === null) t0 = t;
-      var p = clamp((t - t0) / MS);
-      var ease = (1 - Math.cos(Math.PI * p)) / 2;
-      var drag = Math.sin(p * 40) * 0.006 * Math.sin(Math.PI * p); /* slight catch, like scraping */
-      var w = hero.clientWidth;
-      var x = REST + (ease + drag) * (w + TRAIL - REST);
-      wet.style.transform = 'translateX(' + x + 'px)';
-      tool.style.transform = 'translate(' + x + 'px,' + Math.sin(p * 55) * 2 * Math.sin(Math.PI * p) + 'px)';
-      ridge.style.setProperty('--y', x * 0.7 + 'px');
-      if (p < 1) requestAnimationFrame(frame);
-      else { wet.remove(); tool.remove(); }
-    };
+    var photo = $('img', hero), wet = $('.wet', hero), tool = $('.tool', hero);
+    var REST = 34, TRAIL = 340, MS = 3400, ready = false;
+    var clear = function () { wet.remove(); tool.remove(); };
+    /* The browser runs both slides itself, so they stay smooth and in step while the page is still loading */
     var go = function () {
       if (ready) return;
       ready = true;
+      if (!wet.animate) { clear(); return; }
       wet.style.animation = tool.style.animation = 'none';
-      setTimeout(function () { requestAnimationFrame(frame); }, 450);
+      var keys = [
+        { transform: 'translate3d(' + REST + 'px,0,0)' },
+        { transform: 'translate3d(' + (hero.clientWidth + TRAIL) + 'px,0,0)' }
+      ];
+      var timing = { duration: MS, delay: 450, easing: 'cubic-bezier(.37,0,.63,1)', fill: 'forwards' };
+      wet.animate(keys, timing);
+      tool.animate(keys, timing).onfinish = clear;
     };
     if (photo.complete) go();
     else {
