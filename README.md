@@ -12,8 +12,8 @@ Sample photos in `assets/img/`. They are not completed Lopez Concrete jobs, so s
 
 ## Confirm with the owner before launch
 
-- Logo (cropped from their Facebook profile picture) and business name
-- Service list; the profile picture also shows a fifth service that is cut off ("PAV...")
+- Logo and business name
+- Service list; their old profile picture also showed a fifth service that is cut off ("PAV...")
 - Towns served (only North Myrtle Beach is visible on Facebook, plus "3 more")
 - Real job photos, to replace the samples
 - Whether to show a street address, hours, licence/insurance and reviews (none are claimed now)

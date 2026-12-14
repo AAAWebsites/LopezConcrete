@@ -82,6 +82,7 @@
   filters.forEach(function (b) {
     b.addEventListener('click', function () {
       filters.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      $('.shots').classList.toggle('filtered', b.dataset.kind !== 'all');
       $$('.shots button').forEach(function (s) {
         s.hidden = b.dataset.kind !== 'all' && s.dataset.kind !== b.dataset.kind;
       });
