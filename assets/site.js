@@ -119,14 +119,14 @@
     box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
   }
 
-  /* Contact: concrete calculator, a live slab drawn from photo textures */
+  /* Contact: concrete calculator, a live slab drawn from photo textures, with a truck count */
   var calc = $('#calc');
   var sizeLine = '';
   if (calc) {
-    var VW = 760, VH = 330, M = 14, TG = 26, TS = 20, EX = { L: 40, W: 12 };
+    var VW = 760, VH = 330, M = 14, TG = 26, TS = 20, EX = { L: 40, W: 12 }, TRUCK = 10;
     var AX = Math.cos(24 * Math.PI / 180) * 0.5, AY = -Math.sin(24 * Math.PI / 180) * 0.5;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var stage = $('#slabstage'), scene = $('#slabscene'), out = $('#calcout');
+    var stage = $('#slabstage'), scene = $('#slabscene'), out = $('#calcout'), fleet = $('#fleet');
     var F = {};
     [].forEach.call(scene.querySelectorAll('[data-f]'), function (g) { F[g.getAttribute('data-f')] = g; });
     var setBox = function (g, w, h) {
@@ -139,77 +139,54 @@
       put(n + 's', 'matrix(' + a + ' ' + b + ' 0 1 ' + (x + len) + ' ' + y + ')', dh, h);
       if (top) put(n + 't', 'matrix(1 0 ' + a + ' ' + b + ' ' + x + ' ' + y + ')', len, dh);
     };
-    var place = function (el, x, y, f, tx, ty, onlyY) {
-      if (!onlyY) el.style.left = ((x * f + tx) / VW * 100) + '%';
-      el.style.top = ((y * f + ty) / VH * 100) + '%';
-    };
     var loaded = false;
     var loadTex = function () {
       if (loaded) return; loaded = true;
-      [].forEach.call(scene.querySelectorAll('image[data-src]'), function (im) { im.setAttribute('href', im.getAttribute('data-src')); });
+      [].forEach.call(stage.querySelectorAll('image[data-src]'), function (im) { im.setAttribute('href', im.getAttribute('data-src')); });
     };
-    var cur = { L: 8, W: 3, T: 4 }, tgt = { L: EX.L, W: EX.W, T: 4 }, raf = 0, last = 0;
+    var cur = { L: 8, W: 3, T: 4 }, tgt = { L: EX.L, W: EX.W, T: 4 }, raf = 0, last = 0, sw = stage.clientWidth || 600;
     var fmt = function (n) { return (+n.toFixed(2)).toString(); };
+    var shown = {};
+    var txt = function (id, v) { if (shown[id] !== v) { shown[id] = v; $('#' + id).textContent = v; } };
 
+    /* the drawing: follows the animated values, nothing here changes text */
     var paint = function () {
       var dL = Math.min(Math.max(cur.L, 1), 500), dW = Math.min(Math.max(cur.W, 1), 500);
       var s = Math.min(24, 420 / dL, 400 / dW), len = dL * s, dx = dW * s * AX, dy = dW * s * AY;
       var dh = Math.hypot(dx, dy), tc = 8 + cur.T * 4, k = (dh + 2 * M) / dh, ux = dx / dh, uy = dy / dh;
-      var gx = -M - ux * M, gy = tc - uy * M, lg = len + 2 * M, bot = gy + TG + TS;
+      var gx = -M - ux * M, gy = tc - uy * M, lg = len + 2 * M, bot = gy + TG + TS, dxk = dx * k, dyk = dy * k;
       box('c', 0, 0, len, dx, dy, tc, true);
-      box('g', gx, gy, lg, dx * k, dy * k, TG, true);
-      box('o', gx, gy + TG, lg, dx * k, dy * k, TS, false);
-      // saw-cut joints on the finished top, about every 10 ft
+      box('g', gx, gy, lg, dxk, dyk, TG, true);
+      box('o', gx, gy + TG, lg, dxk, dyk, TS, false);
       var nL = Math.max(1, Math.min(60, Math.round(dL / 10))), nW = Math.max(1, Math.min(60, Math.round(dW / 10))), d = '', i;
       for (i = 1; i < nL; i++) d += 'M' + (len * i / nL) + ' 0V' + dh;
       for (i = 1; i < nW; i++) d += 'M0 ' + (dh * i / nW) + 'H' + len;
-      $('#kjoints').setAttribute('d', d);
-      $('#kjoints').parentNode.setAttribute('transform', F.ct.getAttribute('transform'));
-      var dxk = dx * k, dyk = dy * k;
-      // ground shadow
+      var jp = $('#kjoints');
+      jp.setAttribute('d', d);
+      jp.parentNode.setAttribute('transform', F.ct.getAttribute('transform'));
       $('#kshadow').setAttribute('points', [[gx + 6, bot + 9], [gx + lg + 6, bot + 9], [gx + lg + dxk + 6, bot + dyk + 9], [gx + dxk + 6, bot + dyk + 9]].map(function (p) { return p.join(','); }).join(' '));
-      // dimension lines, outside the block
       var yl = bot + 24, xr = len + 22;
       $('#kdims').setAttribute('d',
         'M0 ' + yl + 'H' + len + 'M0 ' + (yl - 6) + 'V' + (yl + 6) + 'M' + len + ' ' + (yl - 6) + 'V' + (yl + 6) +
         'M' + xr + ' 0l' + dx + ' ' + dy + 'M' + (xr - 6) + ' 0h12M' + (xr + dx - 6) + ' ' + dy + 'h12');
-      // fit and centre the whole drawing
-      var sw = stage.clientWidth || 600, reserve = (sw < 440 ? 84 : 104) / (sw / VW);
+      var reserve = (sw < 440 ? 84 : 104) / (sw / VW);
       var x0 = gx, x1 = gx + lg + dxk + reserve, y0 = Math.min(dy, gy + dyk) - 6, y1 = yl + 22;
       var f = Math.min(1, (VW - 16) / (x1 - x0), (VH - 12) / (y1 - y0));
       var tx = (VW - (x1 - x0) * f) / 2 - x0 * f, ty = (VH - (y1 - y0) * f) / 2 - y0 * f;
       scene.setAttribute('transform', 'translate(' + tx + ' ' + ty + ') scale(' + f + ')');
-      place($('#dlen'), len / 2, yl, f, tx, ty);
-      place($('#dwid'), xr + dx / 2, dy / 2, f, tx, ty);
-      var tgx = gx + lg + dxk + 8, gap = 24 / (sw / VW), ys = [dy + tc / 2, gy + dyk + TG / 2, gy + dyk + TG + TS / 2].map(function (y) { return y * f + ty; }), i2;
-      for (i2 = 1; i2 < 3; i2++) if (ys[i2] < ys[i2 - 1] + gap) ys[i2] = ys[i2 - 1] + gap;
+      var pos = function (el, x, y) { el.style.left = ((x * f + tx) / VW * 100) + '%'; el.style.top = ((y * f + ty) / VH * 100) + '%'; };
+      pos($('#dlen'), len / 2, yl);
+      pos($('#dwid'), xr + dx / 2, dy / 2);
+      var tgx = gx + lg + dxk + 8, gap = 24 / (sw / VW);
+      var ys = [dy + tc / 2, gy + dyk + TG / 2, gy + dyk + TG + TS / 2].map(function (y) { return y * f + ty; });
+      for (i = 1; i < 3; i++) if (ys[i] < ys[i - 1] + gap) ys[i] = ys[i - 1] + gap;
       ['#tc', '#tg', '#to'].forEach(function (id, n) {
         $(id).style.left = ((tgx * f + tx) / VW * 100) + '%';
         $(id).style.top = (ys[n] / VH * 100) + '%';
       });
-      $('#dlen').textContent = fmt(cur.L) + ' ft';
-      $('#dwid').textContent = fmt(cur.W) + ' ft';
-      $('#tc').textContent = 'Concrete ' + Math.round(cur.T) + ' in';
-      // numbers follow the drawing
-      var sq = cur.L * cur.W, yd = (sq * cur.T / 12) / 27, ord = Math.ceil(yd * 1.1 * 4) / 4;
-      $('#yards').textContent = yd.toFixed(1);
-      $('#yardsu').textContent = 'cubic yards';
-      $('#order').textContent = fmt(ord);
-      $('#sqft').textContent = Math.round(sq).toLocaleString();
-      $('#sqftu').textContent = 'sq ft at ' + Math.round(cur.T) + ' inches';
-      if (ord <= 1) {
-        $('#dlvt').textContent = 'Or mix by bag';
-        $('#dlv').textContent = Math.ceil(yd * 1.1 * 45) + ' bags';
-        $('#dlvu').textContent = '80 lb bags, mixed on site';
-      } else {
-        var loads = Math.ceil(ord / 10);
-        $('#dlvt').textContent = 'Delivery';
-        $('#dlv').textContent = loads + (loads === 1 ? ' truck' : ' trucks');
-        $('#dlvu').textContent = 'a mixer truck carries about 10 yards';
-      }
     };
     var frame = function (t) {
-      var dt = Math.min(64, t - last), k = 1 - Math.exp(-dt / 110), done = true;
+      var dt = Math.min(64, t - last), k = 1 - Math.exp(-dt / 130), done = true;
       last = t;
       ['L', 'W', 'T'].forEach(function (key) {
         var d = tgt[key] - cur[key];
@@ -222,43 +199,117 @@
       if (reduce) { cur.L = tgt.L; cur.W = tgt.W; cur.T = tgt.T; paint(); return; }
       if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
     };
-    var update = function () {
+
+    /* the trucks: one per load, the last one filled to whatever is left */
+    var trucks = [];
+    var truckHTML = '<svg viewBox="0 0 150 86" focusable="false"><use href="#tkA"/><g clip-path="url(#tkClip)"><g class="tf"><rect x="-10" y="16" width="170" height="70" fill="#8d8a85"/><rect x="-10" y="16" width="170" height="3" fill="#c3bfb8"/></g></g><use href="#tkB"/></svg>';
+    var level = function (el, frac) {
+      if (el._f === frac) return;
+      el._f = frac;
+      el.querySelector('.tf').style.transform = 'translateY(' + ((1 - frac) * 49).toFixed(1) + 'px)';
+    };
+    var fleetSize = function () {
+      var cols = Math.max(1, getComputedStyle(fleet).gridTemplateColumns.split(' ').length);
+      var gapPx = parseFloat(getComputedStyle(fleet).columnGap) || 4;
+      var cell = (fleet.clientWidth - (cols - 1) * gapPx) / cols;
+      fleet.style.minHeight = (2 * cell * 86 / 150 + gapPx) + 'px';
+      return cols * 2;
+    };
+    var drawFleet = function (ord, tiny) {
+      var cap = fleetSize(), n = Math.max(1, Math.ceil(ord / TRUCK - 1e-9)), count = Math.min(n, cap), rem = ord - TRUCK * (n - 1);
+      var from = trucks.length, i;
+      while (trucks.length < count) {
+        var el = document.createElement('div');
+        el.className = 'truck';
+        el.style.animationDelay = Math.min(600, (trucks.length - from) * 45) + 'ms';
+        el.innerHTML = truckHTML;
+        fleet.appendChild(el);
+        trucks.push(el);
+      }
+      while (trucks.length > count) fleet.removeChild(trucks.pop());
+      trucks.forEach(function (el, idx) {
+        var frac = n > cap || idx < n - 1 ? 1 : Math.max(0.06, Math.min(1, rem / TRUCK));
+        if (el._f === undefined) { level(el, 0); setTimeout(function () { level(el, frac); }, 40); } else level(el, frac);
+      });
+      var cap2;
+      if (tiny) cap2 = 'A very small pour. Bags can be easier than a truck.';
+      else if (n === 1) cap2 = 'One truck, loaded with about ' + fmt(rem) + ' of its ' + TRUCK + ' yards.';
+      else if (rem >= TRUCK - 0.01) cap2 = n + ' full trucks of about ' + TRUCK + ' yards each.';
+      else cap2 = (n - 1) + ' full trucks and one more with about ' + fmt(rem) + ' yards.';
+      if (n > cap) cap2 += ' Showing ' + cap + ' of ' + n + '.';
+      txt('fleetcap', cap2);
+    };
+
+    /* numbers and labels: set once per change, from the target size */
+    var commit = function () {
+      var sq = tgt.L * tgt.W, yd = (sq * tgt.T / 12) / 27, ord = Math.max(0.25, Math.ceil(yd * 1.1 * 4) / 4);
+      txt('yards', yd.toFixed(1));
+      txt('order', fmt(ord));
+      txt('sqft', Math.round(sq).toLocaleString());
+      txt('sqftu', 'sq ft at ' + tgt.T + ' inches');
+      var tiny = ord <= 1;
+      if (tiny) {
+        txt('dlvt', 'Or mix by bag');
+        txt('dlv', Math.ceil(yd * 1.1 * 45) + ' bags');
+        txt('dlvu', '80 lb bags, mixed on site');
+      } else {
+        var loads = Math.ceil(ord / TRUCK - 1e-9);
+        txt('dlvt', 'Delivery');
+        txt('dlv', loads + (loads === 1 ? ' truck' : ' trucks'));
+        txt('dlvu', 'a mixer truck carries about ' + TRUCK + ' yards');
+      }
+      txt('dlen', fmt(tgt.L) + ' ft');
+      txt('dwid', fmt(tgt.W) + ' ft');
+      txt('tc', 'Concrete ' + tgt.T + ' in');
+      drawFleet(ord, tiny);
+    };
+
+    var timer = 0;
+    var apply = function () {
       var l = parseFloat($('#len').value), w = parseFloat($('#wid').value), th = parseFloat($('#thick').value);
       var ok = l > 0 && w > 0;
-      tgt.L = l > 0 ? l : EX.L; tgt.W = w > 0 ? w : EX.W; tgt.T = th;
+      tgt.L = l > 0 ? Math.min(l, 100000) : EX.L; tgt.W = w > 0 ? Math.min(w, 100000) : EX.W; tgt.T = th;
       out.classList.toggle('ex', !ok);
-      $('#eg').textContent = ok
+      commit();
+      go();
+    };
+    /* typing is read at once for the message and labels, but the drawing waits for a pause so it does not lurch */
+    var update = function (soon) {
+      var l = parseFloat($('#len').value), w = parseFloat($('#wid').value), th = parseFloat($('#thick').value);
+      var ok = l > 0 && w > 0;
+      txt('eg', ok
         ? 'Your size: ' + fmt(l) + ' x ' + fmt(w) + ' ft at ' + th + ' inches.'
-        : (l > 0 || w > 0 ? 'Add the ' + (l > 0 ? 'width' : 'length') + ' to see your numbers. The drawing shows an example for now.' : 'Showing a ' + EX.L + ' x ' + EX.W + ' ft example. Type your length and width, or pick a job above.');
+        : (l > 0 || w > 0 ? 'Add the ' + (l > 0 ? 'width' : 'length') + ' to see your numbers. The drawing shows an example for now.' : 'Showing a ' + EX.L + ' x ' + EX.W + ' ft example. Type your length and width, or pick a job above.'));
       [].forEach.call(calc.querySelectorAll('.presets button'), function (b) {
         b.setAttribute('aria-pressed', ok && +b.dataset.l === l && +b.dataset.w === w && +b.dataset.t === th ? 'true' : 'false');
       });
       var yd = ok ? (l * w * th / 12) / 27 : 0;
       sizeLine = ok ? 'Size: ' + l + ' x ' + w + ' ft, ' + th + ' in thick (about ' + yd.toFixed(1) + ' yd)' : '';
-      $('#say').textContent = ok ? 'About ' + yd.toFixed(1) + ' cubic yards for ' + Math.round(l * w).toLocaleString() + ' square feet at ' + th + ' inches.' : '';
+      txt('say', ok ? 'About ' + yd.toFixed(1) + ' cubic yards for ' + Math.round(l * w).toLocaleString() + ' square feet at ' + th + ' inches.' : '');
       loadTex();
-      go();
+      clearTimeout(timer);
+      if (soon) timer = setTimeout(apply, 320); else apply();
     };
-    calc.addEventListener('input', update);
+    calc.addEventListener('input', function (e) { update(e.target.tagName === 'INPUT'); });
     calc.addEventListener('submit', function (e) { e.preventDefault(); });
     [].forEach.call(calc.querySelectorAll('.presets button'), function (b) {
       b.addEventListener('click', function () {
         $('#len').value = b.dataset.l; $('#wid').value = b.dataset.w; $('#thick').value = b.dataset.t;
-        update();
+        update(false);
       });
     });
-    window.addEventListener('resize', paint);
-    update();
+    var resize = function () { sw = stage.clientWidth || sw; paint(); fleetSize(); };
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
+    update(false);
     if (reduce) { cur.L = tgt.L; cur.W = tgt.W; cur.T = tgt.T; paint(); }
     else {
       paint();
       if ('IntersectionObserver' in window) {
         var o1 = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { loadTex(); o1.disconnect(); } }, { rootMargin: '700px' });
         o1.observe(stage);
+        cancelAnimationFrame(raf); raf = 0;
         var o2 = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { go(); o2.disconnect(); } }, { threshold: 0.35 });
         o2.observe(stage);
-        // hold the small starting slab until the diagram is on screen
-        cancelAnimationFrame(raf); raf = 0;
       } else go();
     }
   }
