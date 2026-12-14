@@ -20,9 +20,9 @@
 <meta property="og:image:alt" content="Lopez Concrete Services logo: a mixer truck pouring concrete onto a slab">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=9488751d">
+<link rel="stylesheet" href="assets/site.css?v=0ffcb421">
 <script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion')</script>
-<script src="assets/site.js?v=1623fed4" defer></script>
+<script src="assets/site.js?v=8defc86e" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,19 +44,58 @@
 <a href="mailto:Lopezconcrete.services19@gmail.com"><strong>Email</strong><span>Lopezconcrete.services19@gmail.com</span></a>
 </div>
 </div></section>
-<section class="white"><div class="wrap two">
+<section class="white calcsec" id="calc-sec"><div class="wrap">
 <form id="calc" class="calc">
+<div class="calc-in">
 <h2>Concrete calculator</h2>
 <p class="note">A planning figure only. Your size is added to the request.</p>
+<div class="presets" role="group" aria-label="Start from a common job">
+<button type="button" data-l="40" data-w="12" data-t="4">Driveway</button>
+<button type="button" data-l="14" data-w="14" data-t="4">Patio</button>
+<button type="button" data-l="30" data-w="4" data-t="4">Walkway</button>
+<button type="button" data-l="24" data-w="24" data-t="5">Garage</button>
+</div>
 <div class="three">
 <label>Length (ft)<input id="len" type="number" inputmode="decimal" min="0" step="any" placeholder="40"></label>
 <label>Width (ft)<input id="wid" type="number" inputmode="decimal" min="0" step="any" placeholder="12"></label>
 <label>Thickness (in)<select id="thick"><option>4</option><option>5</option><option>6</option></select></label>
 </div>
-<div class="result" aria-live="polite"><div class="form-box" aria-hidden="true"><i></i></div><div><output id="yards">0 cubic yards</output><small id="sqft">Enter a length and width</small></div></div>
+<p class="eg" id="eg">Showing an example. Type your length and width to see yours.</p>
+</div>
+<div class="calc-out ex" id="calcout">
+<div class="slabcut"><div class="stage" id="slabstage">
+<svg viewBox="0 0 760 330" role="img" aria-label="A concrete slab drawn to your length, width and thickness, on a stone base over soil">
+<defs>
+<linearGradient id="kF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+<linearGradient id="kT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+<filter id="kBlur" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g id="slabscene">
+<polygon id="kshadow" fill="#1d1a18" opacity=".2" filter="url(#kBlur)"/>
+<g data-f="of"><rect fill="#5a4331"/><image data-src="assets/img/drive/soil.webp?v=45357138" preserveAspectRatio="xMidYMid slice"/><rect fill="url(#kF)"/></g><g data-f="os"><rect fill="#5a4331"/><image data-src="assets/img/drive/soil.webp?v=45357138" preserveAspectRatio="xMidYMid slice"/><rect fill="#140c08" opacity=".42"/></g>
+<g data-f="gf"><rect fill="#8d8a85"/><image data-src="assets/img/drive/gravel.webp?v=46548f4b" preserveAspectRatio="xMidYMid slice"/><rect fill="url(#kF)"/></g><g data-f="gs"><rect fill="#8d8a85"/><image data-src="assets/img/drive/gravel.webp?v=46548f4b" preserveAspectRatio="xMidYMid slice"/><rect fill="#140c08" opacity=".42"/></g><g data-f="gt"><rect fill="#9a9791"/><image data-src="assets/img/drive/gravel.webp?v=46548f4b" preserveAspectRatio="xMidYMid slice"/><rect fill="url(#kT)"/></g>
+<g data-f="cf"><rect fill="#9d9a95"/><image data-src="assets/img/drive/cut.webp?v=326c9431" preserveAspectRatio="xMidYMid slice"/><rect fill="url(#kF)"/></g><g data-f="cs"><rect fill="#9d9a95"/><image data-src="assets/img/drive/cut.webp?v=326c9431" preserveAspectRatio="xMidYMid slice"/><rect fill="#140c08" opacity=".42"/></g>
+<g data-f="ct"><rect fill="#b4b1ab"/><image data-src="assets/img/drive/finish.webp?v=5a05f0c3" preserveAspectRatio="xMidYMid slice"/><rect fill="url(#kT)"/><path id="kjoints" fill="none" stroke="#1d1a18" stroke-opacity=".5" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
+<path id="kdims" fill="none" stroke="#1d1a18" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+</svg>
+<span class="dim" id="dlen">40 ft</span><span class="dim" id="dwid">12 ft</span>
+<span class="dtag" id="tc">Concrete</span><span class="dtag" id="tg">Stone base</span><span class="dtag" id="to">Soil</span>
+</div></div>
+<dl class="stats">
+<div><dt>Concrete needed</dt><dd><output id="yards">0</output><small id="yardsu">cubic yards</small></dd></div>
+<div><dt>Order with extra</dt><dd><output id="order">0</output><small>cubic yards, with 10% extra for waste and uneven ground</small></dd></div>
+<div><dt>Surface</dt><dd><output id="sqft">0</output><small id="sqftu">sq ft</small></dd></div>
+<div><dt id="dlvt">Delivery</dt><dd><output id="dlv">0</output><small id="dlvu"></small></dd></div>
+</dl>
+<p class="sr" id="say" aria-live="polite"></p>
+<p class="fine">Slab thickness is drawn larger than life so it is easy to see.</p>
+</div>
 </form>
+</div></section>
+<section class="white"><div class="wrap two askwrap">
+<div class="askintro"><h2>Send your project details</h2><p>Tell Lopez Concrete Services what needs pouring. Your size from the calculator is added to the message, and nothing is sent until you press send.</p></div>
 <form id="ask">
-<h2>Your project</h2>
 <label>Your name<input id="name" autocomplete="name"></label>
 <label>What needs pouring?<select id="job"><option>Driveway</option><option>Patio</option><option>Foundation</option><option>Slab</option><option>Something else</option></select></label>
 <label>Town<input id="town" autocomplete="address-level2"></label>
