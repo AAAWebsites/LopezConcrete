@@ -39,41 +39,57 @@
     }
   }
 
-  /* Driveway cross-section */
+  /* Driveway cutaway */
   var cut = $('.cut');
   if (cut) {
     var words = [
-      'The soil is graded so water runs away from the house, then gravel is spread and compacted to give the slab firm support.',
-      'Wood forms set the shape and height. Steel rebar or wire mesh is propped up so it ends up inside the concrete.',
+      'The soil is graded so water runs away from the house, then crushed stone is spread and compacted to give the slab firm, even support.',
+      'Wood forms are staked to the finished height. Steel rebar is tied in a grid and set on chairs so it ends up in the middle of the concrete.',
       'Concrete goes into the forms and is screeded level with a straight board. A driveway is commonly about 4 inches thick.',
-      'A broom drags in texture for grip. Cut or tooled joints give the slab a planned place to crack as it shrinks.'
+      'The forms come off and a broom drags in texture for grip. Cut or tooled joints give the slab a planned place to crack as it shrinks.'
     ];
-    var buttons = $$('button', cut);
+    var buttons = $$('.stepbtns button', cut);
     var timer;
     var show = function (n) {
-      $$('.layer', cut).forEach(function (l) { l.classList.toggle('off', +l.dataset.step > n); });
-      var fill = $('.pourfill', cut);
-      fill.style.fill = n >= 4 ? '#c9c6c0' : '#76736e';
+      $$('.layer', cut).forEach(function (l) {
+        var until = l.dataset.until ? +l.dataset.until : 9;
+        l.classList.toggle('off', +l.dataset.step > n || n > until);
+      });
+      $$('.tag', cut).forEach(function (t) {
+        t.classList.toggle('on', n >= +t.dataset.from && n <= +t.dataset.to);
+      });
       buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i + 1 === n)); });
       $('.say', cut).textContent = words[n - 1];
+    };
+    /* load the photo textures only when the drawing is near the screen */
+    var textures = function () {
+      $$('image[data-src]', cut).forEach(function (im) {
+        im.setAttribute('href', im.getAttribute('data-src'));
+        im.removeAttribute('data-src');
+      });
     };
     buttons.forEach(function (b, i) {
       b.addEventListener('click', function () { clearInterval(timer); show(i + 1); });
     });
-    if (reduce || !('IntersectionObserver' in window)) show(4);
+    if (!('IntersectionObserver' in window)) { textures(); show(4); }
     else {
-      show(1);
-      var once = new IntersectionObserver(function (e) {
-        if (!e[0].isIntersecting) return;
-        once.disconnect();
-        var n = 1;
-        timer = setInterval(function () {
-          n += 1;
-          show(n);
-          if (n === 4) clearInterval(timer);
-        }, 1800);
-      }, { threshold: 0.6 });
-      once.observe($('svg', cut));
+      show(reduce ? 4 : 1);
+      new IntersectionObserver(function (e, o) {
+        if (e[0].isIntersecting) { textures(); o.disconnect(); }
+      }, { rootMargin: '600px 0px' }).observe(cut);
+      if (!reduce) {
+        var once = new IntersectionObserver(function (e) {
+          if (!e[0].isIntersecting) return;
+          once.disconnect();
+          var n = 1;
+          timer = setInterval(function () {
+            n += 1;
+            show(n);
+            if (n === 4) clearInterval(timer);
+          }, 2200);
+        }, { threshold: 0.55 });
+        once.observe($('svg', cut));
+      }
     }
   }
 

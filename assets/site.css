@@ -158,13 +158,17 @@ ul.plainlist{list-style:none;padding:0;margin:0 0 2em;border-top:1px solid var(-
 ul.plainlist li{position:relative;padding:13px 0 13px 28px;border-bottom:1px solid var(--line);font-size:16px}
 ul.plainlist li::before{content:"";position:absolute;left:0;top:23px;width:14px;height:1.5px;background:var(--orange)}
 
-/* driveway cross-section */
-.graph{background-color:#fbfaf8;background-image:linear-gradient(rgba(29,26,24,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(29,26,24,.055) 1px,transparent 1px);background-size:24px 24px}
-.cut{border:1px solid var(--line);padding:clamp(16px,3vw,36px)}
-.cut svg{display:block;width:100%;height:auto}
-.cut .layer{transition:opacity .6s}
-.cut .layer.off{opacity:0}
-.cut .pourfill{transition:fill 1.2s}
+/* driveway cutaway built from photo textures */
+.cut{background:radial-gradient(120% 90% at 55% 35%,#ffffff 0%,#f1efeb 60%,#e6e3de 100%);border:1px solid var(--line);padding:clamp(14px,3vw,36px)}
+.stage{position:relative}
+.cut svg{display:block;width:100%;height:auto;overflow:visible}
+.cut .layer{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.cut .layer.off{opacity:0;transform:translateY(-18px)}
+.cut .layer.fade.off{transform:none}
+.tag{position:absolute;transform:translateY(-50%);background:rgba(29,26,24,.84);color:#fff;font-size:12.5px;font-weight:550;font-stretch:104%;line-height:1;padding:6px 9px;border-radius:2px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s}
+.tag.on{opacity:1}
+.tag.end{transform:translate(-100%,-50%)}
+@media (max-width:520px){.tag{font-size:10.5px;padding:4px 6px}.cut .say{min-height:6.6em}}
 .stepbtns{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;border:1px solid var(--ink);border-radius:2px;overflow:hidden}
 .stepbtns button{font:600 14.5px/1.2 var(--font);font-stretch:106%;min-height:48px;padding:6px 4px;background:var(--white);color:var(--ink);border:0;border-left:1px solid var(--ink);cursor:pointer;transition:background .25s,color .25s}
 .stepbtns button:first-child{border-left:0}
