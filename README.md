@@ -10,6 +10,8 @@ Pages: Home, Services, Process, Gallery, Contact.
 
 Sample photos in `assets/img/`. They are not completed Lopez Concrete jobs, so swap in real job photos before launch.
 
+`pour-a.webp` is a photo by Nihar Reddy Jangam on Unsplash (https://unsplash.com/photos/CG-xsq0LHcc), used under the Unsplash License.
+
 ## Confirm with the owner before launch
 
 - Logo and business name
