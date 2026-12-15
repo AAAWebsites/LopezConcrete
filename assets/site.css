@@ -318,3 +318,5 @@ textarea{min-height:130px;resize:vertical}
 .under .btn{margin-top:26px}
 .rtext .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:6px}
 .rtext .acts .btn{margin-top:0}
+
+.under .split{align-items:center}
