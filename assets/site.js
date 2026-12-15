@@ -25,7 +25,7 @@
       /* wet concrete flows down the blade while it swipes; two layers at different speeds */
       var fall = (hero.clientWidth + TRAIL - REST) * 0.7;
       $$('.ridge i', hero).forEach(function (el, n) {
-        var tile = n ? 91 : 134;
+        var tile = parseFloat(getComputedStyle(el).backgroundSize.split(' ')[1]) || 361;
         var d = Math.ceil(fall * (n ? 1.3 : 1) / tile) * tile; /* whole tiles, so nothing jumps at the start */
         el.style.top = -d + 'px';
         el.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,' + d + 'px,0)' }], timing);
@@ -33,7 +33,9 @@
       tool.animate(keys, timing).onfinish = clear;
     };
     /* start once the photo and the tool picture are in, so the handle never pops in mid-slide */
-    var wait = [photo, $('.tool .handle', hero)].filter(function (im) { return im && !im.complete; });
+    var slab = new Image();
+    slab.src = getComputedStyle(wet).backgroundImage.replace(/^url\(["']?|["']?\)$/g, '');
+    var wait = [photo, $('.tool .handle', hero), slab].filter(function (im) { return im && !im.complete; });
     var left = wait.length;
     if (!left) go();
     else {
