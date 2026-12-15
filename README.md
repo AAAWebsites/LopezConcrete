@@ -10,7 +10,7 @@ Pages: Home, Services, Process, Gallery, Contact.
 
 Sample photos in `assets/img/`. They are not completed Lopez Concrete jobs, so swap in real job photos before launch.
 
-The photos on the Process page (`proc-1.webp` to `proc-7.webp`) are from Unsplash, used under the Unsplash License: surveyor by Valerie V (https://unsplash.com/photos/PDjpA1yeonw), excavator by EESOFUFFZICH (https://unsplash.com/photos/bGMyTnSlYvE), rebar by Toni Reed (https://unsplash.com/photos/dSjrv4w1g1Q), pour by Markus Kammermann (https://unsplash.com/photos/4YbgiADkpYE), power trowel by Kasia Derenda (https://unsplash.com/photos/Sh5uyOA-yRM), driveway by web seo (https://unsplash.com/photos/hpg1LexD52Q) and concrete surface by K8 (https://unsplash.com/photos/P1uZQsVUSmY).
+The photos on the Process page (`proc-1.webp` to `proc-7.webp`) are from Unsplash, used under the Unsplash License: driveway by Salvo Media LLC (https://unsplash.com/photos/mledaZ8XtVM), gravel by Mr Wang (https://unsplash.com/photos/vH_m-dK69jk), forms by Brett Jordan (https://unsplash.com/photos/BPCCshc3Adg), wheelbarrow pour by Mugabi Owen (https://unsplash.com/photos/7X4Udm-RXwU), pour by Markus Kammermann (https://unsplash.com/photos/4YbgiADkpYE), driveway joint by web seo (https://unsplash.com/photos/hpg1LexD52Q) and patio by Josh Lemmon (https://unsplash.com/photos/3WvOuqnqQ0M).
 
 `pour-a.webp` is a photo by Nihar Reddy Jangam on Unsplash (https://unsplash.com/photos/CG-xsq0LHcc), used under the Unsplash License.
 
