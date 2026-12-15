@@ -20,7 +20,7 @@
         { transform: 'translate3d(' + REST + 'px,0,0)' },
         { transform: 'translate3d(' + (hero.clientWidth + TRAIL) + 'px,0,0)' }
       ];
-      var timing = { duration: MS, delay: 450, easing: 'cubic-bezier(.37,0,.63,1)', fill: 'forwards' };
+      var timing = { duration: MS, delay: 450, easing: 'cubic-bezier(.37,0,.63,1)', fill: 'both' };
       wet.animate(keys, timing);
       /* wet concrete flows down the blade while it swipes; two layers at different speeds */
       var fall = (hero.clientWidth + TRAIL - REST) * 0.7;

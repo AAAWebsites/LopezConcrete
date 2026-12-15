@@ -73,7 +73,7 @@ nav[aria-label="Main"] a:hover::after,nav[aria-label="Main"] a[aria-current="pag
 .hero .btn.line:hover{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--white)}
 /* hero: a layer of wet concrete over the photo, pushed off by a scraper */
 .wet,.tool{display:none}
-.motion .wet{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;background:#8f8d88 url(img/hero-wet.webp) center/cover;box-shadow:inset 0 0 120px rgba(0,0,0,.16)}
+.motion .wet{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;background:#8f8d88 url(img/hero-wet.webp) center/cover;box-shadow:inset 0 0 120px rgba(0,0,0,.16);transform:translate3d(34px,0,0);will-change:transform}
 .motion .tool{display:block;position:absolute;top:0;bottom:0;left:0;width:0;z-index:3;pointer-events:none;transform:translate3d(34px,0,0);will-change:transform;animation:gone 0s 6s forwards}
 @keyframes gone{to{visibility:hidden}}
 .tool > *{position:absolute}
