@@ -64,7 +64,7 @@ nav[aria-label="Main"] a:hover::after,nav[aria-label="Main"] a[aria-current="pag
 /* home hero */
 .hero{position:relative;isolation:isolate;min-height:min(calc(100svh - 118px),900px);display:flex;align-items:flex-end;background:#6a6864;padding:0;overflow:hidden}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(to top,rgba(18,10,7,.86) 0%,rgba(18,10,7,.55) 38%,rgba(18,10,7,0) 70%),linear-gradient(90deg,rgba(18,10,7,.35),rgba(18,10,7,0) 60%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(to top,rgba(18,10,7,.88) 0%,rgba(18,10,7,.68) 42%,rgba(18,10,7,.18) 78%,rgba(18,10,7,0) 100%),linear-gradient(90deg,rgba(18,10,7,.42),rgba(18,10,7,0) 62%)}
 .hero .wrap{padding-block:130px clamp(40px,6vw,88px)}
 .hero h1,.hero p{color:var(--white)}
 .hero h1{max-width:16.5ch;margin-bottom:.32em;font-size:clamp(2.75rem,6.6vw,6.2rem)}
