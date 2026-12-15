@@ -32,9 +32,16 @@
       });
       tool.animate(keys, timing).onfinish = clear;
     };
-    if (photo.complete) go();
+    /* start once the photo and the tool picture are in, so the handle never pops in mid-slide */
+    var wait = [photo, $('.tool .handle', hero)].filter(function (im) { return im && !im.complete; });
+    var left = wait.length;
+    if (!left) go();
     else {
-      photo.addEventListener('load', go, { once: true });
+      wait.forEach(function (im) {
+        var done = function () { if (--left <= 0) go(); };
+        im.addEventListener('load', done, { once: true });
+        im.addEventListener('error', done, { once: true });
+      });
       setTimeout(go, 1800);
     }
   }
