@@ -8,7 +8,7 @@
   var hero = $('.hero');
   if (hero && !reduce) {
     var photo = $('img', hero), wet = $('.wet', hero), tool = $('.tool', hero);
-    var REST = 34, TRAIL = 340, MS = 3400, ready = false;
+    var REST = 34, TRAIL = 340, MS = 3400, FLOW = 2, ready = false;
     var clear = function () { wet.remove(); tool.remove(); };
     /* The browser runs both slides itself, so they stay smooth and in step while the page is still loading */
     var go = function () {
@@ -22,13 +22,14 @@
       ];
       var timing = { duration: MS, delay: 450, easing: 'cubic-bezier(.37,0,.63,1)', fill: 'both' };
       wet.animate(keys, timing);
+      var fall = (hero.clientWidth + TRAIL - REST) * 0.7 * FLOW; /* how far the narrow concrete runs down the blade */
       /* the big slab also drifts down, at a quarter of the speed of the narrow concrete on the blade */
       var sw = slab.naturalWidth, sh = slab.naturalHeight;
       var ridge0 = $('.ridge i', hero);
       if (sw && sh && ridge0) {
         var W = hero.clientWidth, H = hero.clientHeight;
         var tile0 = parseFloat(getComputedStyle(ridge0).backgroundSize.split(' ')[1]) || 361;
-        var drop = Math.ceil((W + TRAIL - REST) * 0.7 / tile0) * tile0 / 4; /* a quarter of the narrow strip's travel */
+        var drop = Math.ceil(fall / tile0) * tile0 / 4; /* a quarter of the narrow strip's travel */
         var k = Math.max(W / sw, H / sh), bw = sw * k, bh = sh * k; /* same "cover" fit the slab had */
         /* the photo is placed exactly where it sat before; a mirrored copy above it supplies texture for the part that slides into view */
         var sheet = document.createElement('div');
@@ -45,7 +46,6 @@
         sheet.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,' + drop + 'px,0)' }], timing);
       }
       /* wet concrete flows down the blade while it swipes; two layers at different speeds */
-      var fall = (hero.clientWidth + TRAIL - REST) * 0.7;
       $$('.ridge i', hero).forEach(function (el, n) {
         var tile = parseFloat(getComputedStyle(el).backgroundSize.split(' ')[1]) || 361;
         var d = Math.ceil(fall * (n ? 1.3 : 1) / tile) * tile; /* whole tiles, so nothing jumps at the start */
