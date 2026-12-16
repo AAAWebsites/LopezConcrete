@@ -27,9 +27,6 @@ section{padding-block:var(--sec)}
 .textlink{display:inline-block;font-weight:600;font-stretch:108%;text-decoration:none;padding-block:6px;border-bottom:1.5px solid currentColor;transition:color .2s,border-color .2s}
 .textlink:hover{color:var(--oxblood);border-color:var(--orange)}
 
-/* sample notice */
-.sample{background:var(--ink);color:#d9d4d0;font-size:13px;line-height:1.35;padding:8px var(--gut);text-align:center}
-.sample a{color:#fff;font-weight:600;white-space:nowrap;text-underline-offset:3px}
 
 /* header */
 .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
