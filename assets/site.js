@@ -22,6 +22,28 @@
       ];
       var timing = { duration: MS, delay: 450, easing: 'cubic-bezier(.37,0,.63,1)', fill: 'both' };
       wet.animate(keys, timing);
+      /* the big slab also drifts down, at a quarter of the speed of the narrow concrete on the blade */
+      var sw = slab.naturalWidth, sh = slab.naturalHeight;
+      var ridge0 = $('.ridge i', hero);
+      if (sw && sh && ridge0) {
+        var W = hero.clientWidth, H = hero.clientHeight;
+        var tile0 = parseFloat(getComputedStyle(ridge0).backgroundSize.split(' ')[1]) || 361;
+        var drop = Math.ceil((W + TRAIL - REST) * 0.7 / tile0) * tile0 / 4; /* a quarter of the narrow strip's travel */
+        var k = Math.max(W / sw, H / sh), bw = sw * k, bh = sh * k; /* same "cover" fit the slab had */
+        /* the photo is placed exactly where it sat before; a mirrored copy above it supplies texture for the part that slides into view */
+        var sheet = document.createElement('div');
+        sheet.className = 'sheet';
+        sheet.style.cssText = 'top:' + (-drop) + 'px;height:' + (H + drop) + 'px';
+        var y0 = drop + (H - bh) / 2;
+        [0, 1].forEach(function (flip) {
+          var part = document.createElement('i');
+          part.style.cssText = 'left:' + ((W - bw) / 2) + 'px;width:' + bw + 'px;height:' + bh + 'px;top:' + (flip ? y0 - bh + 0.5 : y0) + 'px;background-image:url(' + slabUrl + ');' + (flip ? 'transform:scaleY(-1)' : '');
+          sheet.appendChild(part);
+        });
+        wet.appendChild(sheet);
+        wet.classList.add('layered');
+        sheet.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,' + drop + 'px,0)' }], timing);
+      }
       /* wet concrete flows down the blade while it swipes; two layers at different speeds */
       var fall = (hero.clientWidth + TRAIL - REST) * 0.7;
       $$('.ridge i', hero).forEach(function (el, n) {
@@ -34,7 +56,8 @@
     };
     /* start once the photo and the tool picture are in, so the handle never pops in mid-slide */
     var slab = new Image();
-    slab.src = getComputedStyle(wet).backgroundImage.replace(/^url\(["']?|["']?\)$/g, '');
+    var slabUrl = getComputedStyle(wet).backgroundImage.replace(/^url\(["']?|["']?\)$/g, '');
+    slab.src = slabUrl;
     var wait = [photo, $('.tool .handle', hero), slab].filter(function (im) { return im && !im.complete; });
     var left = wait.length;
     if (!left) go();
