@@ -71,14 +71,14 @@
     }
   }
 
-  /* Driveway cutaway */
+  /* Foundation cutaway */
   var cut = $('.cut');
   if (cut) {
     var words = [
-      'The soil is graded so water runs away from the house, then crushed stone is spread and compacted to give the slab firm, even support.',
-      'Wood forms are staked to the finished height. Steel rebar is tied in a grid and set on chairs so it ends up in the middle of the concrete.',
-      'Concrete goes into the forms and is screeded level with a straight board. A driveway is commonly about 4 inches thick.',
-      'The forms come off and a broom drags in texture for grip. Cut or tooled joints give the slab a planned place to crack as it shrinks.'
+      'The soil is graded and compacted, then crushed stone is spread and compacted on top to give the slab firm, even support.',
+      'Wood forms are staked to the finished height. Steel rebar is tied in a grid and set on chairs so it sits inside the concrete, where the plans call for it.',
+      'Concrete goes into the forms and is screeded level with a straight board. Thickness and edge depth follow the plans.',
+      'The forms come off and the top is finished. Joints are cut by hand or with a saw, giving the slab a planned place to crack as it shrinks.'
     ];
     var buttons = $$('.stepbtns button', cut);
     var timer;
@@ -142,7 +142,7 @@
       s.addEventListener('click', function () {
         var img = $('img', s);
         var big = $('img', box);
-        big.src = img.src;
+        big.src = s.dataset.full || img.src;
         big.alt = img.alt;
         $('p', box).textContent = img.alt;
         box.showModal();

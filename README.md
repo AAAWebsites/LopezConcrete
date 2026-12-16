@@ -4,15 +4,13 @@ Website by NextDay Digital, live at https://lopezconcrete.nextdaydigital.org/.
 
 Plain HTML, CSS and JS with no build step. Open `index.html` or serve the folder. Deployed as static assets by a Cloudflare Worker (`wrangler.jsonc`).
 
-Pages: Home, Services, Process, Gallery, Contact. `robots.txt` and `sitemap.xml` are included, and the home page carries LocalBusiness structured data.
+Pages: Home, Services (concrete and pavers), Process, Gallery (with before and after pairs), Contact. `robots.txt` and `sitemap.xml` are included, and the home page carries LocalBusiness structured data.
 
 ## Images
 
-The photos in `assets/img/` are stand-ins and are not completed Lopez Concrete jobs. Swap in real job photos when available, keeping the file names.
+The job photos in `assets/img/jobs/` are Lopez Concrete Services' own, supplied by the owner and prepared for the web (camera watermarks cropped out, one license plate blurred). Each has a full-size file and a `-t` grid thumbnail. `hero-*`, `banner-*`, `card-*`, `row-*` and `ba-*` are hand-cropped versions used for the hero, page banners, service cards and the before/after pairs.
 
-`pour-a.webp` is a photo by Nihar Reddy Jangam on Unsplash (https://unsplash.com/photos/CG-xsq0LHcc), used under the Unsplash License.
-
-The driveway cutaway on the Services page (`assets/img/drive/`) is built from Unsplash photos, all used under the Unsplash License: crushed stone by Wolfgang Weiser (https://unsplash.com/photos/iZwfQUCxJjY), soil by Ryan Schram (https://unsplash.com/photos/7SybXy-hkXM), cement by Bernard Hermant (https://unsplash.com/photos/S_Ei2XW3VxM), concrete by Artur Solarz (https://unsplash.com/photos/FpwR-wfUhDA) and pine boards by Stephanie Moody (https://unsplash.com/photos/0H2v0Uec7Zk).
+The foundation cutaway on the Services page (`assets/img/drive/`) is built from Unsplash photos, all used under the Unsplash License: crushed stone by Wolfgang Weiser (https://unsplash.com/photos/iZwfQUCxJjY), soil by Ryan Schram (https://unsplash.com/photos/7SybXy-hkXM), cement by Bernard Hermant (https://unsplash.com/photos/S_Ei2XW3VxM), concrete by Artur Solarz (https://unsplash.com/photos/FpwR-wfUhDA) and pine boards by Stephanie Moody (https://unsplash.com/photos/0H2v0Uec7Zk).
 
 ## If the owner attaches their own domain
 
