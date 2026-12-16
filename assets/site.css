@@ -59,7 +59,7 @@ nav[aria-label="Main"] a:hover::after,nav[aria-label="Main"] a[aria-current="pag
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 
 /* home hero */
-.hero{position:relative;isolation:isolate;min-height:min(calc(100svh - 118px),900px);display:flex;align-items:flex-end;background:#6a6864;padding:0;overflow:hidden}
+.hero{position:relative;isolation:isolate;min-height:min(calc(100svh - 85px),933px);display:flex;align-items:flex-end;background:#6a6864;padding:0;overflow:hidden}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(to top,rgba(18,10,7,.86) 0%,rgba(18,10,7,.55) 38%,rgba(18,10,7,0) 70%),linear-gradient(90deg,rgba(18,10,7,.35),rgba(18,10,7,0) 60%)}
 .hero .wrap{padding-block:130px clamp(40px,6vw,88px)}
@@ -286,7 +286,7 @@ textarea{min-height:130px;resize:vertical}
   .thumbbar a{display:grid;place-items:center;min-height:48px;border-radius:2px;color:var(--white);font-weight:600;font-stretch:110%;font-size:16px;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
   .thumbbar a:last-child{background:var(--orange);color:var(--ink);box-shadow:none}
   .long{display:none}
-  .hero{min-height:max(540px,calc(100svh - 210px))}
+  .hero{min-height:max(540px,calc(100svh - 172px))}
   .hero .wrap{padding-top:120px;padding-bottom:36px}
   .hero picture img{object-position:center top}
   .hero .btns{display:grid;grid-template-columns:1fr 1.7fr;gap:10px}
@@ -295,7 +295,7 @@ textarea{min-height:130px;resize:vertical}
   .pagehead .wrap{padding-top:96px}
 }
 
-@media (max-width:720px) and (max-height:700px){.hero{min-height:calc(100svh - 190px)}.hero h1{font-size:2.3rem}.hero p{margin-bottom:1.1em;font-size:1rem}.hero .wrap{padding-bottom:22px}}
+@media (max-width:720px) and (max-height:700px){.hero{min-height:calc(100svh - 172px)}.hero h1{font-size:2.3rem}.hero p{margin-bottom:1.1em;font-size:1rem}.hero .wrap{padding-bottom:22px}}
 .filters button{min-width:44px;text-align:left}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
