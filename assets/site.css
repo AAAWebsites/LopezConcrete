@@ -331,9 +331,6 @@ textarea{min-height:130px;resize:vertical}
 
 @media (max-width:720px) and (max-height:700px){.hero{min-height:calc(100svh - 172px)}.hero h1{font-size:2.3rem}.hero p{margin-bottom:1.1em;font-size:1rem}.hero .wrap{padding-bottom:22px}}
 .filters button{min-width:44px;text-align:left}
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-}
 
 /* truck count */
 .fleetbox{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
@@ -344,7 +341,6 @@ textarea{min-height:130px;resize:vertical}
 .truck .tf{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 @keyframes pull{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
 .fleetcap{margin:12px 0 0;min-height:2.9em;font-size:15px;color:var(--ink);font-weight:550}
-@media (prefers-reduced-motion:reduce){.truck{animation:none}.truck .tf{transition:none}}
 
 /* featured driveway cutaway */
 .under{scroll-margin-top:90px}

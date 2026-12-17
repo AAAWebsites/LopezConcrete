@@ -1,5 +1,5 @@
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false; /* the owner wants the hero and the animations to play for everyone, whatever the device's reduce-motion setting says */
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var clamp = function (n) { return Math.max(0, Math.min(1, n)); };
@@ -244,7 +244,7 @@
   if (calc) {
     var VW = 760, VH = 330, M = 14, TG = 26, TS = 20, EX = { L: 40, W: 12 }, TRUCK = 10;
     var AX = Math.cos(24 * Math.PI / 180) * 0.5, AY = -Math.sin(24 * Math.PI / 180) * 0.5;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = false;
     var stage = $('#slabstage'), scene = $('#slabscene'), out = $('#calcout'), fleet = $('#fleet');
     var F = {};
     [].forEach.call(scene.querySelectorAll('[data-f]'), function (g) { F[g.getAttribute('data-f')] = g; });
