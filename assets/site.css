@@ -225,17 +225,18 @@ ul.plainlist li::before{content:"";position:absolute;left:0;top:23px;width:14px;
 .filters a:hover{color:var(--ink)}
 @media (max-width:620px){.filters a{margin-left:0}}
 /* before and after: the same job, prepared ground then finished concrete, with the company mark on the finished side */
-.bas{display:grid;gap:clamp(40px,5vw,72px)}
+.bas{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(36px,4vw,56px) clamp(24px,3vw,44px)}
 .ba{margin:0}
 .ba .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.8vw,10px)}
-.ba .pane{position:relative;aspect-ratio:3/2;background:#cfccc6;overflow:hidden}
+.ba .pane{position:relative;aspect-ratio:1;background:#cfccc6;overflow:hidden}
 .ba .pane > img:first-child{width:100%;height:100%;object-fit:cover;display:block}
 .bt{position:absolute;left:12px;top:12px;background:rgba(29,26,24,.88);color:var(--white);font:600 14.5px/1 var(--font);font-stretch:106%;padding:8px 12px;border-radius:2px}
 .after .bt{background:var(--orange);color:var(--ink)}
 .ba .mark{position:absolute;right:10px;bottom:10px;width:clamp(74px,9vw,116px);height:auto;padding:4px 7px;background:var(--stone);border-radius:2px}
 .ba figcaption{margin-top:14px;max-width:62ch;color:var(--mute);font-size:16px;line-height:1.5}
 .ba figcaption strong{color:var(--ink);font-weight:650;margin-right:.35em}
-@media (max-width:620px){.ba .pair{grid-template-columns:1fr}}
+@media (max-width:900px){.bas{grid-template-columns:1fr}}
+@media (max-width:620px){.bt{left:7px;top:7px;font-size:12px;padding:6px 8px}.ba .mark{right:6px;bottom:6px;width:64px;padding:3px 5px}.ba figcaption{font-size:15px}}
 dialog{border:0;padding:0;max-width:min(1200px,94vw);background:var(--white);color:var(--ink)}
 dialog::backdrop{background:rgba(14,10,8,.9)}
 dialog img{max-height:76vh;width:100%;object-fit:contain;background:#111}
