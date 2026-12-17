@@ -4,8 +4,92 @@
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var clamp = function (n) { return Math.max(0, Math.min(1, n)); };
 
-  /* Home hero: a scraper pushes the wet concrete off the photo */
+  /* Home hero: photos of finished work fade into each other once the scraper has passed */
   var hero = $('.hero');
+  var slides = hero ? $$('.slide', hero) : [];
+  var slideshow = { begin: function () {} };
+  if (slides.length > 1) {
+    var HOLD = 5500, cur = 0, want = 0, timer = 0, paused = reduce, began = false;
+    var PAUSE = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>';
+    var PLAY = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1l8 5-8 5z" fill="currentColor"/></svg>';
+    var bar = document.createElement('div');
+    bar.className = 'dots';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Photos of recent jobs');
+    /* the extra photos only download when the slideshow starts, so they never compete with the first one */
+    var load = function (n) {
+      var s = slides[n];
+      if (s.firstChild) return;
+      var src = document.createElement('source');
+      src.media = '(max-width: 700px)';
+      src.srcset = s.getAttribute('data-tall');
+      var im = new Image();
+      im.alt = s.getAttribute('data-alt');
+      im.width = 1600;
+      im.height = 900;
+      im.decoding = 'async';
+      im.src = s.getAttribute('data-wide');
+      s.appendChild(src);
+      s.appendChild(im);
+    };
+    var dots = slides.map(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Show photo ' + (i + 1) + ' of ' + slides.length);
+      b.addEventListener('click', function () { show(i); tick(); });
+      bar.appendChild(b);
+      return b;
+    });
+    var pp = document.createElement('button');
+    pp.type = 'button';
+    pp.className = 'pp';
+    var label = function () {
+      pp.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      pp.innerHTML = paused ? PLAY : PAUSE;
+    };
+    pp.addEventListener('click', function () { paused = !paused; label(); tick(); });
+    bar.appendChild(pp);
+    label();
+    var mark = function () { dots.forEach(function (d, i) { d.setAttribute('aria-current', String(i === cur)); }); };
+    var show = function (n) {
+      n = (n + slides.length) % slides.length;
+      want = n;
+      if (n === cur) return;
+      load(n);
+      var next = slides[n], im = $('img', next);
+      var swap = function () {
+        if (want !== n || n === cur) return;
+        var old = slides[cur];
+        slides.forEach(function (x) { x.classList.remove('prev'); });
+        old.classList.remove('on');
+        old.classList.add('prev'); /* the old photo stays solid underneath until the new one has faded in */
+        next.classList.add('on');
+        cur = n;
+        mark();
+        load((n + 1) % slides.length);
+        setTimeout(function () { old.classList.remove('prev'); }, 1600);
+      };
+      if (im.complete && im.naturalWidth) swap();
+      else im.addEventListener('load', swap, { once: true });
+    };
+    var tick = function () {
+      clearTimeout(timer);
+      if (paused || document.hidden) return;
+      timer = setTimeout(function () { show(cur + 1); tick(); }, HOLD);
+    };
+    document.addEventListener('visibilitychange', tick);
+    slideshow.begin = function () {
+      if (began) return;
+      began = true;
+      hero.appendChild(bar);
+      mark();
+      load(1);
+      requestAnimationFrame(function () { bar.classList.add('live'); });
+      tick();
+    };
+  }
+
+  /* Home hero: a scraper pushes the wet concrete off the photo */
   if (hero && !reduce) {
     var photo = $('img', hero), wet = $('.wet', hero), tool = $('.tool', hero);
     var REST = 34, TRAIL = 340, MS = 3400, FLOW = 2, ready = false;
@@ -14,7 +98,7 @@
     var go = function () {
       if (ready) return;
       ready = true;
-      if (!wet.animate) { clear(); return; }
+      if (!wet.animate) { clear(); slideshow.begin(); return; }
       wet.style.animation = tool.style.animation = 'none';
       var keys = [
         { transform: 'translate3d(' + REST + 'px,0,0)' },
@@ -52,7 +136,8 @@
         el.style.top = -d + 'px';
         el.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,' + d + 'px,0)' }], timing);
       });
-      tool.animate(keys, timing).onfinish = clear;
+      tool.animate(keys, timing).onfinish = function () { clear(); slideshow.begin(); };
+      setTimeout(slideshow.begin, MS + 2500); /* in case the finish event never fires */
     };
     /* start once the photo and the tool picture are in, so the handle never pops in mid-slide */
     var slab = new Image();
@@ -70,6 +155,8 @@
       setTimeout(go, 1800);
     }
   }
+
+  if (reduce) slideshow.begin();
 
   /* Foundation cutaway */
   var cut = $('.cut');

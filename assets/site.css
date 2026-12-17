@@ -64,10 +64,28 @@ nav[aria-label="Main"] a:hover::after,nav[aria-label="Main"] a[aria-current="pag
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(to top,rgba(18,10,7,.86) 0%,rgba(18,10,7,.55) 38%,rgba(18,10,7,0) 70%),linear-gradient(90deg,rgba(18,10,7,.35),rgba(18,10,7,0) 60%)}
 .hero .wrap{padding-block:130px clamp(40px,6vw,88px)}
 .hero h1,.hero p{color:var(--white)}
+.hero h1{text-shadow:0 2px 28px rgba(18,10,7,.4)}
 .hero h1{max-width:16.5ch;margin-bottom:.32em;font-size:clamp(2.75rem,6.6vw,6.2rem)}
 .hero p{font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:42ch;color:rgba(255,255,255,.88);margin-bottom:1.7em}
 .hero .btn.line{color:var(--white)}
 .hero .btn.line:hover{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--white)}
+/* hero slideshow: job photos fade into each other */
+.hero .slide{z-index:-4;opacity:0;visibility:hidden}
+.hero .slide.on{z-index:-3;opacity:1;visibility:visible}
+.hero .slide.prev{z-index:-4;opacity:1;visibility:visible}
+.motion .hero .slide{transition:opacity 1.4s ease,visibility 0s 1.4s}
+.motion .hero .slide.on{transition:opacity 1.4s ease}
+.motion .hero .slide.prev{transition:none}
+.hero .dots{position:absolute;z-index:4;right:max(var(--gut),calc((100% - var(--max)) / 2 + var(--gut)));bottom:clamp(40px,6vw,88px);display:flex;align-items:center;padding:2px 6px;background:rgba(18,10,7,.45);border-radius:2px;opacity:0;transition:opacity .6s}
+.hero .dots.live{opacity:1}
+.dots button{position:relative;width:30px;height:28px;padding:0;border:0;background:none;color:var(--white);cursor:pointer}
+.dots button::before{content:"";position:absolute;left:3px;right:3px;top:12px;height:4px;background:rgba(255,255,255,.5);transition:background .3s}
+.dots button:hover::before{background:rgba(255,255,255,.85)}
+.dots button[aria-current="true"]::before{background:var(--white)}
+.dots .pp{display:grid;place-items:center;width:28px;margin-left:8px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);border-radius:2px}
+.dots .pp::before{display:none}
+.dots .pp svg{display:block}
+.dots button:focus-visible{outline:2px solid var(--white);outline-offset:1px}
 /* hero: a layer of wet concrete over the photo, pushed off by a scraper */
 .wet,.tool{display:none}
 .motion .wet.layered{overflow:hidden;background-image:none}
@@ -305,6 +323,7 @@ textarea{min-height:130px;resize:vertical}
   .hero picture img{object-position:center top}
   .hero .btns{display:grid;grid-template-columns:1fr 1.7fr;gap:10px}
   .hero .btn{padding:0 12px}
+  .hero .dots{top:16px;bottom:auto;right:var(--gut)}
   .pagehead{min-height:300px}
   .pagehead .wrap{padding-top:96px}
 }
