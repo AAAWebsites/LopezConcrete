@@ -1,6 +1,6 @@
 # Lopez Concrete Services website
 
-Website by NextDay Digital, live at https://lopezconcretellc.com/.
+Website by Next Day Digital, live at https://lopezconcretellc.com/.
 
 Plain HTML, CSS and JS with no build step. Open `index.html` or serve the folder. Deployed as static assets by a Cloudflare Worker (`wrangler.jsonc`).
 
